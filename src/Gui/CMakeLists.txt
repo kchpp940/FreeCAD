@@ -1463,6 +1463,7 @@ SET(FreeCADGui_SRCS
     Thumbnail.h
     Tools.h
     Utilities.h
+    ViewStateSnapshot.h
     WaitCursor.h
     ManualAlignment.h
     StartupProcess.h
