@@ -316,7 +316,6 @@ private:
     void setupDockWindows();
     bool setupTaskView();
     bool setupSelectionView();
-    bool setupViewBookmarkPanel();
     bool setupReportView();
     bool setupPythonConsole();
     bool updateTreeView(bool show);

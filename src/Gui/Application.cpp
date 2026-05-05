@@ -1076,7 +1076,6 @@ void Application::createStandardOperations()
     Gui::CreateStructureCommands();
     Gui::CreateTestCommands();
     Gui::CreateLinkCommands();
-    Gui::CreateViewBookmarkCommands();
 }
 
 void Application::slotNewDocument(const App::Document& Doc, bool isMainDoc)

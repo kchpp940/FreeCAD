@@ -536,7 +536,6 @@ SET(Command_CPP_SRCS
     CommandWindow.cpp
     CommandTest.cpp
     CommandView.cpp
-    CommandViewBookmarks.cpp
     CommandStructure.cpp
     CommandLink.cpp
     CommandPyImp.cpp
@@ -807,7 +806,6 @@ SET(Dock_Windows_CPP_SRCS
     TreeView.cpp
     DAGView/DAGView.cpp
     DAGView/DAGModel.cpp
-    ViewBookmarkPanel.cpp
     DAGView/DAGRectItem.cpp
     DAGView/DAGModelGraph.cpp
 )
@@ -824,7 +822,6 @@ SET(Dock_Windows_HPP_SRCS
     DAGView/DAGModel.h
     DAGView/DAGRectItem.h
     DAGView/DAGModelGraph.h
-    ViewBookmarkPanel.h
 )
 SET(Dock_Windows_SRCS
     ${Dock_Windows_CPP_SRCS}
@@ -978,8 +975,6 @@ SET(View3D_CPP_SRCS
     View3DPy.cpp
     View3DViewerPy.cpp
     NaviCube.cpp
-    ViewStateBookmark.cpp
-    ViewStateBookmarkManager.cpp
 )
 SET(View3D_SRCS
     ${View3D_CPP_SRCS}
@@ -1000,8 +995,6 @@ SET(View3D_SRCS
     CoinRiftWidget.h
     View3DViewerPy.h
     NaviCube.h
-    ViewStateBookmark.h
-    ViewStateBookmarkManager.h
 )
 SOURCE_GROUP("View3D" FILES ${View3D_SRCS})
 

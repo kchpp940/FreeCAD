@@ -105,7 +105,6 @@
 #include "PythonConsole.h"
 #include "ReportView.h"
 #include "SelectionView.h"
-#include "ViewBookmarkPanel.h"
 #include "SplashScreen.h"
 #include "StatusBarLabel.h"
 #include "ToolBarManager.h"
@@ -595,7 +594,6 @@ void MainWindow::setupDockWindows()
     setupReportView();
     setupPythonConsole();
     setupSelectionView();
-    setupViewBookmarkPanel();
     setupTaskView();
 
     initDockWindows(false);
@@ -645,23 +643,6 @@ bool MainWindow::setupSelectionView()
 
         DockWindowManager* pDockMgr = DockWindowManager::instance();
         pDockMgr->registerDockWindow("Std_SelectionView", pcSelectionView);
-        return true;
-    }
-
-    return false;
-}
-
-bool MainWindow::setupViewBookmarkPanel()
-{
-    // View Bookmark Panel
-    if (d->hiddenDockWindows.find("Std_ViewBookmarkPanel") == std::string::npos) {
-        auto pcBookmarkPanel = new ViewBookmarkPanel(nullptr, this);
-        pcBookmarkPanel->setObjectName(QStringLiteral("View Bookmark Panel"));
-        pcBookmarkPanel->setWindowTitle(QDockWidget::tr("View Bookmarks"));
-        pcBookmarkPanel->setMinimumWidth(200);
-
-        DockWindowManager* pDockMgr = DockWindowManager::instance();
-        pDockMgr->registerDockWindow("Std_ViewBookmarkPanel", pcBookmarkPanel);
         return true;
     }
 

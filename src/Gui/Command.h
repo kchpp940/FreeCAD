@@ -246,7 +246,6 @@ void CreateWindowStdCommands();
 void CreateStructureCommands();
 void CreateTestCommands();
 void CreateLinkCommands();
-void CreateViewBookmarkCommands();
 
 
 /** The CommandBase class
