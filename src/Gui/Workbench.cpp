@@ -646,7 +646,9 @@ void StdWorkbench::setupContextMenu(const char* recipient, MenuItem* item) const
 
         *item << "Std_ViewFitAll" << "Std_ViewFitSelection" << "Std_AlignToSelection"
               << "Std_DrawStyle" << StdViews << "Separator"
-              << "Std_ViewDockUndockFullscreen";
+              << "Std_ViewDockUndockFullscreen"
+              << "Separator" << "Std_AddViewBookmark" << "Std_ShowViewBookmarkPanel"
+              << "Separator" << "Std_NextViewBookmark" << "Std_PrevViewBookmark";
 
         if (!sels.empty()) {
             *item << "Separator" << "Std_ToggleVisibility"
@@ -722,6 +724,15 @@ MenuItem* StdWorkbench::setupMenuBar() const
               << "Separator" << "Std_ViewRotateLeft" << "Std_ViewRotateRight" << "Separator"
               << "Std_StoreWorkingView" << "Std_RecallWorkingView";
 
+    // View bookmarks
+    auto viewbookmarks = new MenuItem;
+    viewbookmarks->setCommand("View &Bookmarks");
+    *viewbookmarks << "Std_AddViewBookmark"
+                   << "Std_ShowViewBookmarkPanel"
+                   << "Separator"
+                   << "Std_NextViewBookmark"
+                   << "Std_PrevViewBookmark";
+
     // stereo
     auto view3d = new MenuItem;
     view3d->setCommand("&Stereo");
@@ -746,7 +757,7 @@ MenuItem* StdWorkbench::setupMenuBar() const
     auto view = new MenuItem(menuBar);
     view->setCommand("&View");
     *view << "Std_ViewCreate" << "Std_OrthographicCamera" << "Std_PerspectiveCamera"
-          << "Std_MainFullscreen" << "Separator" << stdviews << "Std_FreezeViews" << "Std_DrawStyle"
+          << "Std_MainFullscreen" << "Separator" << stdviews << "Std_FreezeViews" << viewbookmarks << "Std_DrawStyle"
           << "Std_SelBoundingBox"
           << "Separator" << view3d << zoom << "Std_ViewDockUndockFullscreen" << "Std_AxisCross"
           << "Std_ToggleClipPlane"
@@ -926,6 +937,7 @@ DockWindowItems* StdWorkbench::setupDockWindows() const
     root->addDockWidget("Std_TreeView", Qt::LeftDockWidgetArea, Gui::DockWindowOption::Visible);
     root->addDockWidget("Std_PropertyView", Qt::LeftDockWidgetArea, Gui::DockWindowOption::Visible);
     root->addDockWidget("Std_SelectionView", Qt::LeftDockWidgetArea, Gui::DockWindowOption::Hidden);
+    root->addDockWidget("Std_ViewBookmarkPanel", Qt::LeftDockWidgetArea, Gui::DockWindowOption::Hidden);
     root->addDockWidget("Std_ComboView", Qt::LeftDockWidgetArea, Gui::DockWindowOption::VisibleTabbed);
     root->addDockWidget("Std_TaskView", Qt::RightDockWidgetArea, Gui::DockWindowOption::VisibleTabbed);
     root->addDockWidget("Std_ReportView", Qt::BottomDockWidgetArea, Gui::DockWindowOption::HiddenTabbed);

@@ -68,6 +68,7 @@
 #include "View3DInventor.h"
 #include "View3DInventorViewer.h"
 #include "ViewProviderDocumentObject.h"
+#include "ViewStateBookmarkManager.h"
 #include "ViewProviderDocumentObjectGroup.h"
 #include "WaitCursor.h"
 
@@ -2011,6 +2012,16 @@ void Document::RestoreDocFile(Base::Reader& reader)
                 Base::Console().error("%s\n", e.what());
             }
         }
+
+        // read view bookmarks if present
+        if (localreader->isNameElement("ViewBookmarks")) {
+            try {
+                ViewStateBookmarkManager::instance().restoreFromDocument(this, *localreader);
+            }
+            catch (const Base::Exception& e) {
+                Base::Console().Warning("Failed to restore view bookmarks: %s\n", e.what());
+            }
+        }
     }
 
     reader.initLocalReader(localreader);
@@ -2137,6 +2148,8 @@ void Document::SaveDocFile(Base::Writer& writer) const
     writer.Stream() << writer.ind() << "<Camera settings=\"" << encodeAttribute(getCameraSettings())
                     << "\"/>\n";
     writer.decInd();  // indentation for camera settings
+
+    ViewStateBookmarkManager::instance().saveToDocument(this, writer);
 
     writer.Stream() << "</Document>" << std::endl;
 }
