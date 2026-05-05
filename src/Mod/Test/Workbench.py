@@ -39,8 +39,8 @@ class CallableCheckWarning:
 
 class WorkbenchTestCase(unittest.TestCase):
     def setUp(self):
-        self.Active = FreeCADGui.activeWorkbench()
-        FreeCAD.Console.PrintLog(FreeCADGui.activeWorkbench().name())
+        self.activeWorkbenchName = FreeCADGui.activeWorkbench().name()
+        FreeCAD.Console.PrintLog(self.activeWorkbenchName)
 
     def testActivate(self):
         wbs = FreeCADGui.listWorkbenches()
@@ -105,8 +105,8 @@ class WorkbenchTestCase(unittest.TestCase):
         FreeCADGui.removeWorkbench("MyExtWorkbench")
 
     def tearDown(self):
-        FreeCADGui.activateWorkbench(self.Active.name())
-        FreeCAD.Console.PrintLog(self.Active.name())
+        FreeCADGui.activateWorkbench(self.activeWorkbenchName)
+        FreeCAD.Console.PrintLog(self.activeWorkbenchName)
 
 
 class CommandTestCase(unittest.TestCase):
